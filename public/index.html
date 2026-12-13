@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CampusBook</h1>
+    <div id="userbar" hidden>
+      <span id="whoami"></span>
+      <button id="logout" class="secondary">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="msg" role="status"></p>
+
+    <section id="auth">
+      <div class="card">
+        <h2 id="auth-title">Log in</h2>
+        <div id="name-row" hidden><label>Name <input id="name" autocomplete="name"></label></div>
+        <label>Email <input id="email" type="email" autocomplete="email"></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+        <div class="row">
+          <button id="auth-submit">Log in</button>
+          <button id="auth-toggle" class="secondary">Need an account? Register</button>
+        </div>
+        <p class="hint">Demo admin: admin@campus.edu / admin123</p>
+      </div>
+    </section>
+
+    <section id="app" hidden>
+      <div class="grid">
+        <div class="card">
+          <h2>Book a room</h2>
+          <label>Room <select id="room"></select></label>
+          <label>Purpose <input id="title" placeholder="e.g. Group study"></label>
+          <label>Start <input id="start" type="datetime-local"></label>
+          <label>End <input id="end" type="datetime-local"></label>
+          <button id="book">Book</button>
+          <p class="hint">Max 4 hours. Past times and overlaps are rejected.</p>
+        </div>
+
+        <div class="card">
+          <h2>Bookings on a date</h2>
+          <label>Date <input id="filter-date" type="date"></label>
+          <ul id="day-list"></ul>
+        </div>
+
+        <div class="card wide">
+          <h2>My bookings</h2>
+          <ul id="my-list"></ul>
+        </div>
+
+        <div class="card wide" id="admin-card" hidden>
+          <h2>Admin: add a room</h2>
+          <div class="row">
+            <input id="room-name" placeholder="Room name">
+            <select id="room-type"><option>classroom</option><option>lab</option><option>seminar</option></select>
+            <input id="room-cap" type="number" min="1" placeholder="Capacity">
+            <button id="room-add">Add room</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
